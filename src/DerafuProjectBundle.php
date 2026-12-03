@@ -21,9 +21,12 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
  * Example bundle with semantic configuration and explicit service wiring.
  *
  * Rename the bundle, namespace, alias and parameter/service prefixes together
- * when creating a bundle from this template.
+ * when creating a bundle from this template. The name of the class starts with
+ * the vendor (`DerafuProjectBundle`, not `ProjectBundle`): Symfony names a bundle
+ * with the short name of its class, and two bundles with the same name cannot be
+ * registered in the same kernel.
  */
-final class ProjectBundle extends AbstractBundle
+final class DerafuProjectBundle extends AbstractBundle
 {
     protected string $extensionAlias = 'derafu_project';
 

@@ -13,7 +13,7 @@ declare(strict_types=1);
 namespace Derafu\TestsProjectBundle\Fixture;
 
 use Derafu\ProjectBundle\Contract\GreetingServiceInterface;
-use Derafu\ProjectBundle\ProjectBundle;
+use Derafu\ProjectBundle\DerafuProjectBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Component\Config\Loader\LoaderInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -44,7 +44,7 @@ final class Kernel extends BaseKernel
     public function registerBundles(): iterable
     {
         yield new FrameworkBundle();
-        yield new ProjectBundle();
+        yield new DerafuProjectBundle();
     }
 
     /**

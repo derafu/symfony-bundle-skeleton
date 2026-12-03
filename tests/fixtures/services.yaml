@@ -1,4 +1,4 @@
-# Application consumer; the bundle service is loaded only by ProjectBundle.
+# Application consumer; the bundle service is loaded only by DerafuProjectBundle.
 services:
     Derafu\TestsProjectBundle\Fixture\GreetingConsumer:
         autowire: true

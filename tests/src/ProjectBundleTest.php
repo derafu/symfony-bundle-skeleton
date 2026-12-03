@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace Derafu\TestsProjectBundle;
 
-use Derafu\ProjectBundle\ProjectBundle;
+use Derafu\ProjectBundle\DerafuProjectBundle;
 use Derafu\ProjectBundle\Service\GreetingService;
 use Derafu\TestsProjectBundle\Fixture\GreetingConsumer;
 use Derafu\TestsProjectBundle\Fixture\Kernel;
@@ -25,7 +25,7 @@ use Symfony\Component\Filesystem\Filesystem;
 /**
  * Boots the registered bundle in a real FrameworkBundle application.
  */
-#[CoversClass(ProjectBundle::class)]
+#[CoversClass(DerafuProjectBundle::class)]
 #[CoversClass(GreetingService::class)]
 final class ProjectBundleTest extends TestCase
 {
@@ -63,7 +63,7 @@ final class ProjectBundleTest extends TestCase
 
     public function testTheBundleHasTheExpectedRootPathAndConfigurationAlias(): void
     {
-        $bundle = new ProjectBundle();
+        $bundle = new DerafuProjectBundle();
         self::assertSame(dirname(__DIR__, 2), $bundle->getPath());
         $extension = $bundle->getContainerExtension();
         self::assertNotNull($extension);
@@ -76,7 +76,7 @@ final class ProjectBundleTest extends TestCase
         $kernel = new Kernel($this->project);
         try {
             $kernel->boot();
-            self::assertInstanceOf(ProjectBundle::class, $kernel->getBundle('ProjectBundle'));
+            self::assertInstanceOf(DerafuProjectBundle::class, $kernel->getBundle('DerafuProjectBundle'));
             $service = $kernel->getContainer()->get('test.greeting');
             self::assertInstanceOf(GreetingService::class, $service);
             self::assertSame('Hello from the project bundle.', $service->greet());
